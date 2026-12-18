@@ -14,16 +14,17 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "verso"
 git = "https://github.com/leanprover/verso"
-rev = "main"
-
-[[require]]
-name = "eqlift"
-git = "https://github.com/gaetanserre/EqLift"
-rev = "paper"
+rev = "v4.37.0"
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[require]]
+name = "eqlift"
+git = "https://github.com/gaetanserre/EqLift"
+rev = "main"
 
 [[lean_lib]]
 name = "KernelHom"

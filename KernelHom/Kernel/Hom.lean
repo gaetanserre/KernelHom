@@ -37,25 +37,25 @@ section
 variable {SX SY ST SZ : SFinKer.{u}} {ex : SX ≃ᵐ X} {ey : SY ≃ᵐ Y}
 
 /-- Transform a morphism in `SFinKer` into a kernel. -/
-noncomputable def fromHom (κ : SX ⟶ SY) : Kernel X Y := (κ.1.comap ex.symm (by fun_prop)).map ey
+noncomputable def fromHom (κ : SX ⟶ SY) : Kernel X Y := (κ.hom.comap ex.symm (by fun_prop)).map ey
 
 instance {κ : SX ⟶ SY} : IsSFiniteKernel (fromHom (ex := ex) (ey := ey) κ) := by
   simp only [fromHom]
-  have := κ.2
+  have := κ.property
   infer_instance
 
 /-- Transform a kernel into a morphism in `SFinKer`. -/
 noncomputable def toHom (κ : Kernel X Y) [IsSFiniteKernel κ] : SX ⟶ SY := by
   refine ⟨(κ.map ey.symm).comap ex (by fun_prop), ?_⟩
-  have := κ.2
+  have := κ.measurable
   infer_instance
 
 lemma toHom_apply (κ : Kernel X Y) [IsSFiniteKernel κ] (a : SX) :
-    (κ.toHom (ex := ex) (ey := ey)).1 a = (κ.map ey.symm) (ex a) := rfl
+    (κ.toHom (ex := ex) (ey := ey)).hom a = (κ.map ey.symm) (ex a) := rfl
 
 lemma toHom_apply' (κ : Kernel X Y) [IsSFiniteKernel κ] (a : SX) {s : Set SY}
     (hs : MeasurableSet s) :
-    (κ.toHom (ex := ex) (ey := ey)).1 a s = κ (ex a) (ey '' s) := by
+    (κ.toHom (ex := ex) (ey := ey)).hom a s = κ (ex a) (ey '' s) := by
   simp only [toHom, coe_comap, Function.comp_apply]
   rw [map_apply' _ ey.symm.measurable _ hs, preimage_symm]
 

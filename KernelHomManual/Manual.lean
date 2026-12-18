@@ -20,6 +20,9 @@ def config : RenderConfig := {
   extraHead := extraHead,
   sourceLink := some git,
   issueLink := some (git ++ "/issues"),
+  -- The string diagrams are laid out by Penrose, whose optimizer is compiled to WebAssembly.
+  -- The default content security policy of Verso forbids it.
+  contentSecurityPolicy := { allowWebAssemblyCompilation := true },
 }
 
 def main := manualMain (%doc KernelHomManual.Front) (config := config)
