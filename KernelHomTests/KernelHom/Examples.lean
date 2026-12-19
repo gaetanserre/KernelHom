@@ -15,6 +15,7 @@ Lean* and of the manual.
 
 * Lemmas of Mathlib about kernels, proved with the tactics. Each of them has the name of its
   Mathlib counterpart, suffixed by `₀`.
+* The example of the home page, proved by a single call to `kernel_disch`.
 * Examples of `kernel_hom`, `hom_kernel` and `@[kernel_reassoc]`.
 * Equalities that `kernel_disch` does not prove.
 -/
@@ -83,6 +84,15 @@ lemma parallelComp_comm₀ {κ : Kernel X Y} {η : Kernel Z T} :
 lemma parallelComp_self_comp_copy₀ (κ : Kernel (X × Y) Z) [IsMarkovKernel κ]
     [IsDeterministic κ] :
     (κ ∥ₖ κ) ∘ₖ copy (X × Y) = copy Z ∘ₖ κ := by
+  kernel_disch
+
+/-! ### Example of the home page -/
+
+example (κ : Kernel X Y) (η : Kernel Y Z) (ξ : Kernel Y W) (η' : Kernel Z Z) (ξ' : Kernel W W)
+    [IsMarkovKernel κ] [IsDeterministic κ] [IsSFiniteKernel η] [IsSFiniteKernel ξ]
+    [IsSFiniteKernel η'] [IsSFiniteKernel ξ'] :
+    swap Z W ∘ₖ (η' ∥ₖ ξ') ∘ₖ swap W Z ∘ₖ (ξ ∥ₖ η) ∘ₖ swap Y Y ∘ₖ (κ ×ₖ κ) =
+      ((ξ' ∘ₖ ξ) ×ₖ (η' ∘ₖ η)) ∘ₖ κ := by
   kernel_disch
 
 /-! ### Translation to `SFinKer` and back -/

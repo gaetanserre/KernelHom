@@ -37,16 +37,16 @@
     <section class="hero">
       <!-- Two string diagrams in the background, mirror images of each other at the height of the text. -->
       <svg class="hero-art left" viewBox="0 0 300 720" aria-hidden="true" focusable="false">
-        <path d="M150 86V170"/>
-        <path d="M150 170C150 205 90 205 90 240V380C90 425 210 425 210 470V720"/>
-        <path d="M150 170C150 205 210 205 210 240V380C210 425 90 425 90 470V560"/>
-        <path d="M90 560C90 595 40 595 40 630V720"/>
-        <path d="M90 560C90 595 140 595 140 630V720"/>
-        <circle cx="150" cy="170" r="5"/>
-        <circle cx="90" cy="560" r="5"/>
-        <rect class="state" x="122" y="52" width="56" height="34" rx="8"/>
-        <rect x="186" y="274" width="48" height="32" rx="7"/>
-        <rect x="186" y="584" width="48" height="32" rx="7"/>
+        <path d="M150 86V170" />
+        <path d="M150 170C150 205 90 205 90 240V380C90 425 210 425 210 470V720" />
+        <path d="M150 170C150 205 210 205 210 240V380C210 425 90 425 90 470V560" />
+        <path d="M90 560C90 595 40 595 40 630V720" />
+        <path d="M90 560C90 595 140 595 140 630V720" />
+        <circle cx="150" cy="170" r="5" />
+        <circle cx="90" cy="560" r="5" />
+        <rect class="state" x="122" y="52" width="56" height="34" rx="8" />
+        <rect x="186" y="274" width="48" height="32" rx="7" />
+        <rect x="186" y="584" width="48" height="32" rx="7" />
         <text x="150" y="69" dy="0.13em">μ</text>
         <text x="210" y="290" dy="0.24em">κ</text>
         <text x="210" y="600" dy="0.13em">η</text>
@@ -54,14 +54,14 @@
         <text class="type" x="220" y="345">Y</text>
       </svg>
       <svg class="hero-art right" viewBox="0 0 300 720" aria-hidden="true" focusable="false">
-        <path d="M150 130V210"/>
-        <path d="M150 210C150 245 90 245 90 280V440C90 485 210 485 210 530V720"/>
-        <path d="M150 210C150 245 210 245 210 280V440C210 485 90 485 90 530V612"/>
-        <path d="M72 612H108M79 621H101M86 630H94"/>
-        <circle cx="150" cy="210" r="5"/>
-        <rect class="state" x="122" y="96" width="56" height="34" rx="8"/>
-        <rect x="66" y="330" width="48" height="32" rx="7"/>
-        <rect x="186" y="330" width="48" height="32" rx="7"/>
+        <path d="M150 130V210" />
+        <path d="M150 210C150 245 90 245 90 280V440C90 485 210 485 210 530V720" />
+        <path d="M150 210C150 245 210 245 210 280V440C210 485 90 485 90 530V612" />
+        <path d="M72 612H108M79 621H101M86 630H94" />
+        <circle cx="150" cy="210" r="5" />
+        <rect class="state" x="122" y="96" width="56" height="34" rx="8" />
+        <rect x="66" y="330" width="48" height="32" rx="7" />
+        <rect x="186" y="330" width="48" height="32" rx="7" />
         <text class="bb" x="150" y="113" dy="0.37em">ℙ</text>
         <text x="90" y="346" dy="0.24em">κ</text>
         <text x="210" y="346" dy="0.13em">η</text>
@@ -69,8 +69,8 @@
       </svg>
       <h1>Kernel-Hom</h1>
       <p class="subtitle">
-        Tactics that simplify equalities of Markov kernels by translating them into equalities in a
-        monoidal category, where the category theory of Mathlib applies.
+        Tactics that solve equalities of Markov kernels by translating them into a
+        monoidal category.
       </p>
       <a class="btn primary hero-demo" href="#demo">See the demo ↓</a>
       <p class="hero-links label">
@@ -83,9 +83,10 @@
     <section class="stage" id="demo" aria-labelledby="demo-h">
       <div class="demo" data-demo>
         <header class="demo-top">
-          <p class="card-head label"><span class="tag">Lemma 2.3.5</span>
-            <span>Douc et al., <i class="book">Markov Chains</i>, 2018</span></p>
-          <h2 id="demo-h">Data augmentation is reversible</h2>
+          <p class="card-head label"><span class="tag">Example</span>
+            <span>One tactic call, five diagram moves</span>
+          </p>
+          <h2 id="demo-h">Swaps, copies and a deterministic kernel</h2>
         </header>
 
         <div class="demo-grid">
@@ -111,13 +112,13 @@
             <div class="move" data-move aria-hidden="true"></div>
             <figure class="diagrams">
               <div class="diagram">
-                <svg data-diagram="L" viewBox="0 0 200 440" role="img"
+                <svg data-diagram="L" viewBox="0 0 200 480" role="img"
                   aria-label="String diagram of the left-hand side"></svg>
                 <figcaption class="label">Left-hand side</figcaption>
               </div>
               <span class="equals" aria-hidden="true">=</span>
               <div class="diagram">
-                <svg data-diagram="R" viewBox="0 0 200 440" role="img"
+                <svg data-diagram="R" viewBox="0 0 200 480" role="img"
                   aria-label="String diagram of the right-hand side"></svg>
                 <figcaption class="label">Right-hand side</figcaption>
               </div>
@@ -131,7 +132,8 @@
         </div>
         <noscript>
           <p class="noscript">This demonstration needs JavaScript. The
-            <a href="manual/Calculational-proofs/">manual</a> details the proof.</p>
+            <a href="manual/Usage-and-examples/">manual</a> gives more examples.
+          </p>
         </noscript>
       </div>
     </section>
@@ -151,12 +153,14 @@
             <tr>
               <td class="tactic"><code>kernel_disch</code></td>
               <td>The default choice. Translates the goal, normalizes the tensor products, then applies
-                <code>monoidal</code> and <code>cat_disch</code>.</td>
+                <code>monoidal</code> and <code>cat_disch</code>.
+              </td>
             </tr>
             <tr>
               <td class="tactic"><code>kernel_hom</code></td>
               <td>Translates an equality of s-finite kernels into an equality in
-                <span class="lean">SFinKer</span>.</td>
+                <span class="lean">SFinKer</span>.
+              </td>
             </tr>
             <tr>
               <td class="tactic"><code>hom_kernel</code></td>
@@ -164,14 +168,16 @@
                 kernels.</td>
             </tr>
             <tr>
-              <td class="tactic"><code>kernel_monoidal</code><br><code>kernel_coherence</code><br><code>aesop_kernel</code></td>
+              <td class="tactic">
+                <code>kernel_monoidal</code><br><code>kernel_coherence</code><br><code>aesop_kernel</code></td>
               <td>Apply <code>monoidal</code>, <code>coherence</code> or <code>aesop</code> to an equality of
                 kernels.</td>
             </tr>
             <tr>
               <td class="tactic"><code>measure_kernel</code></td>
               <td>Turns an equality of measures into an equality of kernels from
-                <span class="lean">Unit</span>.</td>
+                <span class="lean">Unit</span>.
+              </td>
             </tr>
             <tr>
               <td class="tactic"><code>#kernel_diagram</code></td>
@@ -187,18 +193,17 @@
       <div class="row-body">
         <h2 id="install-h">Get started</h2>
         <p>Add the library to the <span class="lean">lakefile.toml</span> of your project.</p>
-<pre class="code block"><code>[[require]]
+        <pre class="code block"><code>[[require]]
 name = "kernelhom"
 git = "https://github.com/gaetanserre/KernelHom.git"</code></pre>
         <p>Then import it in your Lean files.</p>
-<pre class="code block"><code><span class="kw">import</span> KernelHom</code></pre>
+        <pre class="code block"><code><span class="kw">import</span> KernelHom</code></pre>
       </div>
     </section>
 
     <footer class="colophon">
-      <span>© 2026 <a href="/">Gaëtan Serré</a> · <a
-          href="https://github.com/gaetanserre/KernelHom/blob/main/LICENSE" target="_blank"
-          rel="license noopener">Apache 2.0</a></span>
+      <span>© 2026 <a href="/">Gaëtan Serré</a> · <a href="https://github.com/gaetanserre/KernelHom/blob/main/LICENSE"
+          target="_blank" rel="license noopener">Apache 2.0</a></span>
       <span>Inria Centre at the University of Lille, Villeneuve-d’Ascq</span>
     </footer>
   </main>
