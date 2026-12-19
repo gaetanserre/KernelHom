@@ -167,7 +167,8 @@
 
   /*
    * A rewrite: the framed part of the diagram, above the height `split`, is replaced. The rest does
-   * not move.
+   * not move. One thing changes at a time: first the framed part, then the frame takes its new size
+   * and its new label.
    */
   function rewrite(from, to, split, fa, fb) {
     return (t) => {
@@ -175,19 +176,23 @@
       const e = ease(t);
       return {
         layers: [
-          { pose: from, opacity: 1 - smooth(0.4, 1, e), clip: [-40, split] },
-          { pose: to, opacity: smooth(0, 0.6, e), clip: [-40, split] },
+          { pose: from, opacity: 1 - smooth(0.2, 0.5, e), clip: [-40, split] },
+          { pose: to, opacity: smooth(0, 0.3, e), clip: [-40, split] },
           { pose: to, opacity: 1, clip: [split, G.H + 40] },
         ],
-        regions: frameAt(fa, fb, e),
+        regions: frameAt(fa, fb, smooth(0.55, 1, e)),
       };
     };
   }
 
-  /* The moves, with the tokens of the code that they play and what they do. */
+  /*
+   * The moves, with the tokens of the code that they play and what they do. The banner only names the
+   * rule of a deformation: the caption describes it, so that the diagram is free to move.
+   */
   const DISCH = { tokens: ["measure_kernel", "kernel_disch"], name: "measure_kernel; kernel_disch" };
   const SAME = "The two sides have the same diagram.";
-  const ABSORB = "Commutativity of the copy: it absorbs the crossing.";
+  const NATURAL = "Naturality of the swap";
+  const ABSORB = "Commutativity of the copy";
 
   /* Last line of `key`: the first S slides through the crossing, then the copy absorbs it. */
   const nuPose = (cy, boxes) => ({ state: "nu", cross: [cy], boxes });
@@ -280,7 +285,7 @@
           tokens: ["rw", "bayes"],
           name: "rw [bayes]",
           eq: "π ⊗ₘ R = swap Y X ∘ₘ (ν ⊗ₘ S)",
-          duration: 1200,
+          duration: 2000,
           L: rewrite(P_M, P_M2, 250, F.pir, F.bayes),
         },
       ],
@@ -298,7 +303,7 @@
       L: show(P_M2),
       R: show(P_M3),
       moves: [
-        { ...DISCH, text: "Naturality of the swap: S slides through the crossing.", duration: 2600, L: slideS },
+        { ...DISCH, text: NATURAL, duration: 2600, L: slideS },
         { ...DISCH, text: ABSORB, duration: 2400, L: absorbYX },
       ],
       closes: true,
@@ -322,7 +327,7 @@
           tokens: ["rw", "key"],
           name: "rw [key]",
           eq: "π ⊗ₘ (S ∘ₖ R) = (S ×ₖ S) ∘ₘ ν",
-          duration: 1200,
+          duration: 2000,
           goal: 1,
           L: rewrite(P_LM, P_LM3, 326, F.piSR, F.key),
           R: rewrite(P_M, P_M3, 326, F.piSR, F.key),
@@ -340,12 +345,7 @@
       L: show(P_LM3),
       R: show(P_M3),
       moves: [
-        {
-          ...DISCH,
-          text: "Naturality of the swap: the crossing slides up through the two boxes S.",
-          duration: 3200,
-          L: crossUp,
-        },
+        { ...DISCH, text: NATURAL, duration: 3200, L: crossUp },
         { ...DISCH, text: ABSORB, duration: 2400, L: absorbXX },
       ],
       closes: true,
@@ -457,46 +457,6 @@
     return (defs ? `<defs>${defs}</defs>` : "") + body;
   }
 
-  const sameLayer = (a, b) =>
-    a.pose === b.pose && a.opacity === b.opacity && String(a.clip) === String(b.clip);
-  const sameRegion = (a, b) =>
-    a.y0 === b.y0 &&
-    a.y1 === b.y1 &&
-    a.label === b.label &&
-    a.rect === b.rect &&
-    a.opacity === b.opacity &&
-    a.labelOpacity === b.labelOpacity;
-
-  /*
-   * Transition between two displays. The new parts appear before the old ones fade out, so that
-   * the parts common to both displays stay in full.
-   */
-  function mix(from, to, t) {
-    const fadeIn = smooth(0, 0.55, t);
-    const fadeOut = 1 - smooth(0.45, 1, t);
-    const layers = [];
-    const regions = [];
-    for (const l of from.layers) {
-      const kept = to.layers.some((m) => sameLayer(l, m));
-      layers.push(kept ? l : { ...l, opacity: l.opacity * fadeOut });
-    }
-    for (const l of to.layers) {
-      if (!from.layers.some((m) => sameLayer(l, m))) {
-        layers.push({ ...l, opacity: l.opacity * fadeIn });
-      }
-    }
-    for (const r of from.regions) {
-      const kept = to.regions.some((m) => sameRegion(r, m));
-      regions.push(kept ? r : { ...r, opacity: (r.opacity ?? 1) * fadeOut });
-    }
-    for (const r of to.regions) {
-      if (!from.regions.some((m) => sameRegion(r, m))) {
-        regions.push({ ...r, opacity: (r.opacity ?? 1) * fadeIn });
-      }
-    }
-    return { layers, regions };
-  }
-
   /* Page. */
 
   const root = document.querySelector("[data-demo]");
@@ -600,17 +560,15 @@
   /* Animation. */
 
   /* Pauses before a move, once its lemma is named, and after it. */
-  const HOLD = 500;
+  const HOLD = 700;
   const GAP = 700;
   /* Pause between the last move and the end of the step, where nothing moves. */
   const END = 250;
-  const shown = { L: null, R: null };
   let step = 0;
   let raf = 0;
   let timers = [];
 
   function draw(slot, disp) {
-    shown[slot] = disp;
     els.svg[slot].innerHTML = displayMarkup(slot, disp);
     if (hoverRef) applyHighlight();
   }
@@ -680,7 +638,9 @@
       else el.removeAttribute("aria-current");
     });
     els.prev.disabled = step === 0;
-    els.next.textContent = step === STEPS.length - 1 ? "Restart ↺" : "Next →";
+    const last = step === STEPS.length - 1;
+    els.next.textContent = last ? "Restart" : "Next";
+    els.next.classList.toggle("restart", last);
     els.replay.hidden = !s.moves.length || reduceMotion.matches;
   }
 
@@ -708,11 +668,12 @@
   }
 
   /*
-   * Shows a step. Going forward, the diagrams first become the two sides of its goal, then its
-   * moves are played. Going backward, the step is shown as it ends.
+   * Shows a step. Its lines, its goal and its diagrams appear at once: only the moves are animated.
+   * Going forward, the moves are then played. Going backward, the step is shown as it ends.
    */
-  function enter(i, { backward = false, replay = false } = {}) {
+  function enter(i, { backward = false } = {}) {
     stop();
+    root.classList.add("instant");
     const focused = document.activeElement;
     step = i;
     renderText();
@@ -722,36 +683,15 @@
     setClosed(false);
 
     const s = STEPS[i];
-    const animate = !reduceMotion.matches;
-    const atEnd = backward || !animate;
+    const atEnd = backward || reduceMotion.matches;
     setGoal(atEnd ? s.end.goal : 0);
-    const L = atEnd ? s.end.L : s.L;
-    const R = atEnd ? s.end.R : s.R;
-    const afterFade = () => {
-      if (atEnd) setClosed(true);
-      else later(400, () => play(0));
-    };
-
-    if (!animate || replay) {
-      draw("L", L);
-      draw("R", R);
-      afterFade();
-      return;
-    }
-    const fromL = shown.L;
-    const fromR = shown.R;
-    run(
-      backward ? 320 : 600,
-      (t) => {
-        draw("L", mix(fromL, L, t));
-        draw("R", mix(fromR, R, t));
-      },
-      () => {
-        draw("L", L);
-        draw("R", R);
-        afterFade();
-      },
-    );
+    draw("L", atEnd ? s.end.L : s.L);
+    draw("R", atEnd ? s.end.R : s.R);
+    if (atEnd) setClosed(true);
+    // The changes above are applied without transition before the transitions come back.
+    void root.offsetWidth;
+    root.classList.remove("instant");
+    if (!atEnd) later(400, () => play(0));
   }
 
   function go(i) {
@@ -762,7 +702,7 @@
 
   els.prev.addEventListener("click", () => go(step - 1));
   els.next.addEventListener("click", () => go(step === STEPS.length - 1 ? 0 : step + 1));
-  els.replay.addEventListener("click", () => enter(step, { replay: true }));
+  els.replay.addEventListener("click", () => enter(step));
   els.code.addEventListener("click", (e) => {
     const line = e.target.closest("[data-step]");
     if (line) go(Number(line.dataset.step));
