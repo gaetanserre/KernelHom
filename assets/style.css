@@ -471,6 +471,10 @@ pre.code.block {
   color: var(--num);
 }
 
+.str {
+  color: var(--formal);
+}
+
 .cmt {
   color: var(--ink-2);
   font-style: italic;
