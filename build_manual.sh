@@ -29,4 +29,4 @@ EOF
 done
 
 # Home page of the project, at the root of the site.
-cp -r site/. html/
+cp -r demo/. html/
