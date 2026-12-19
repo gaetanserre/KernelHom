@@ -35,25 +35,57 @@
 
   <main class="page" id="top">
     <section class="hero">
+      <!-- Two string diagrams in the background, mirror images of each other at the height of the text. -->
+      <svg class="hero-art left" viewBox="0 0 300 720" aria-hidden="true" focusable="false">
+        <path d="M150 86V170"/>
+        <path d="M150 170C150 205 90 205 90 240V380C90 425 210 425 210 470V720"/>
+        <path d="M150 170C150 205 210 205 210 240V380C210 425 90 425 90 470V560"/>
+        <path d="M90 560C90 595 40 595 40 630V720"/>
+        <path d="M90 560C90 595 140 595 140 630V720"/>
+        <circle cx="150" cy="170" r="5"/>
+        <circle cx="90" cy="560" r="5"/>
+        <rect class="state" x="122" y="52" width="56" height="34" rx="8"/>
+        <rect x="186" y="274" width="48" height="32" rx="7"/>
+        <rect x="186" y="584" width="48" height="32" rx="7"/>
+        <text x="150" y="69" dy="0.13em">μ</text>
+        <text x="210" y="290" dy="0.24em">κ</text>
+        <text x="210" y="600" dy="0.13em">η</text>
+        <text class="type" x="160" y="130">X</text>
+        <text class="type" x="220" y="345">Y</text>
+      </svg>
+      <svg class="hero-art right" viewBox="0 0 300 720" aria-hidden="true" focusable="false">
+        <path d="M150 130V210"/>
+        <path d="M150 210C150 245 90 245 90 280V440C90 485 210 485 210 530V720"/>
+        <path d="M150 210C150 245 210 245 210 280V440C210 485 90 485 90 530V612"/>
+        <path d="M72 612H108M79 621H101M86 630H94"/>
+        <circle cx="150" cy="210" r="5"/>
+        <rect class="state" x="122" y="96" width="56" height="34" rx="8"/>
+        <rect x="66" y="330" width="48" height="32" rx="7"/>
+        <rect x="186" y="330" width="48" height="32" rx="7"/>
+        <text class="bb" x="150" y="113" dy="0.37em">ℙ</text>
+        <text x="90" y="346" dy="0.24em">κ</text>
+        <text x="210" y="346" dy="0.13em">η</text>
+        <text class="type" x="160" y="174">Y</text>
+      </svg>
       <h1>Kernel-Hom</h1>
-      <div class="hero-text">
-        <p class="subtitle">
-          Tactics that simplify equalities of Markov kernels by translating them into equalities in
-          a monoidal category, where the category theory of Mathlib applies.
-        </p>
-        <p class="hero-links label">
-          <a href="manual/">Manual</a>
-          <a href="docs/">API reference</a>
-          <a href="https://github.com/gaetanserre/KernelHom" target="_blank" rel="noopener">GitHub</a>
-        </p>
-      </div>
+      <p class="subtitle">
+        Tactics that simplify equalities of Markov kernels by translating them into equalities in a
+        monoidal category, where the category theory of Mathlib applies.
+      </p>
+      <a class="btn primary hero-demo" href="#demo">See the demo ↓</a>
+      <p class="hero-links label">
+        <a href="manual/">Manual</a>
+        <a href="docs/">API reference</a>
+        <a href="https://github.com/gaetanserre/KernelHom" target="_blank" rel="noopener">GitHub</a>
+      </p>
     </section>
 
     <section class="stage" id="demo" aria-labelledby="demo-h">
       <div class="demo" data-demo>
         <header class="demo-top">
+          <p class="card-head label"><span class="tag">Lemma 2.3.5</span>
+            <span>Douc et al., <i class="book">Markov Chains</i>, 2018</span></p>
           <h2 id="demo-h">Data augmentation is reversible</h2>
-          <p class="label">Lemma 2.3.5 of Douc et al., <i class="book">Markov Chains</i>, 2018</p>
         </header>
 
         <div class="demo-grid">
@@ -68,11 +100,6 @@
               <span class="label hint">Keys ← and →</span>
             </div>
             <div class="stack captions" data-captions aria-live="polite"></div>
-            <div class="nav">
-              <button type="button" class="btn" data-prev>← Previous</button>
-              <ol class="dots" data-dots aria-label="Steps"></ol>
-              <button type="button" class="btn primary" data-next>Next →</button>
-            </div>
           </div>
 
           <div class="pane diagram-pane">
@@ -96,6 +123,11 @@
               </div>
             </figure>
           </div>
+        </div>
+        <div class="bar demo-bar">
+          <button type="button" class="ctl label prev" data-prev>Previous</button>
+          <ol class="dots" data-dots aria-label="Steps"></ol>
+          <button type="button" class="ctl label primary next" data-next>Next</button>
         </div>
         <noscript>
           <p class="noscript">This demonstration needs JavaScript. The
@@ -160,11 +192,6 @@ name = "kernelhom"
 git = "https://github.com/gaetanserre/KernelHom.git"</code></pre>
         <p>Then import it in your Lean files.</p>
 <pre class="code block"><code><span class="kw">import</span> KernelHom</code></pre>
-        <p class="hero-links label">
-          <a href="manual/">Read the manual</a>
-          <a href="docs/">API reference</a>
-          <a href="https://github.com/gaetanserre/KernelHom/issues" target="_blank" rel="noopener">Report an issue</a>
-        </p>
       </div>
     </section>
 
