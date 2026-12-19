@@ -181,6 +181,18 @@ code,
   font-family: var(--mono);
   font-size: 0.88em;
   letter-spacing: 0.02em;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* Code in the text is highlighted. The name of a move, in the banner of the demonstration, is not. */
+:not(pre) > code:not(.move-name),
+.lean {
+  padding: 0.08em 0.32em;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--band) 30%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .label,
