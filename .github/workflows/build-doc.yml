@@ -52,7 +52,7 @@ jobs:
           lint: true
           mk_all-check: false
       
-      - name: Build Verso Documentation
+      - name: Build Verso documentation and home page
         run: |
           ./build_manual.sh
       

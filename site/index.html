@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kernel-Hom · Categorical reasoning for Markov kernels in Lean</title>
+  <meta name="description"
+    content="Kernel-Hom is a Lean 4 library of tactics that prove equalities of Markov kernels by translating them into equalities in a monoidal category, where the category theory of Mathlib applies.">
+  <meta name="theme-color" content="#f5f1e8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/evasee-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/pretendard-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fira-code-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/demo.js" defer></script>
+</head>
+
+<body>
+  <a class="skip" href="#demo">Skip to the demonstration</a>
+
+  <header class="masthead">
+    <div class="masthead-in">
+      <a class="brand" href="./"><img src="assets/favicon.svg" alt=""><span>Kernel-Hom</span></a>
+      <nav aria-label="Sections">
+        <a href="#demo">Demo</a>
+        <a href="#tactics">Tactics</a>
+        <a href="#install">Install</a>
+        <a href="manual/">Manual</a>
+        <a href="docs/">API</a>
+        <a href="https://github.com/gaetanserre/KernelHom" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="top">
+    <section class="hero">
+      <h1>Kernel-Hom</h1>
+      <div class="hero-text">
+        <p class="subtitle">
+          Tactics that simplify equalities of Markov kernels by translating them into equalities in
+          a monoidal category, where the category theory of Mathlib applies.
+        </p>
+        <p class="hero-links label">
+          <a href="manual/">Manual</a>
+          <a href="docs/">API reference</a>
+          <a href="https://github.com/gaetanserre/KernelHom" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="stage" id="demo" aria-labelledby="demo-h">
+      <div class="demo" data-demo>
+        <header class="demo-top">
+          <h2 id="demo-h">Data augmentation is reversible</h2>
+          <p class="label">Lemma 2.3.5 of Douc et al., <i class="book">Markov Chains</i>, 2018</p>
+        </header>
+
+        <div class="demo-grid">
+          <div class="pane code-pane">
+            <p class="pane-head label">Proof</p>
+            <div class="editor" data-code aria-label="Lean proof"></div>
+          </div>
+
+          <div class="pane explain-pane">
+            <div class="pane-head">
+              <span class="label" data-count></span>
+              <span class="label hint">Keys ← and →</span>
+            </div>
+            <div class="stack captions" data-captions aria-live="polite"></div>
+            <div class="nav">
+              <button type="button" class="btn" data-prev>← Previous</button>
+              <ol class="dots" data-dots aria-label="Steps"></ol>
+              <button type="button" class="btn primary" data-next>Next →</button>
+            </div>
+          </div>
+
+          <div class="pane diagram-pane">
+            <div class="pane-head">
+              <span class="label" data-goal-label>Goal</span>
+              <button type="button" class="replay label" data-replay>↻ Replay</button>
+            </div>
+            <div class="stack goals" data-goals aria-live="polite"></div>
+            <div class="move" data-move aria-hidden="true"></div>
+            <figure class="diagrams">
+              <div class="diagram">
+                <svg data-diagram="L" viewBox="0 0 200 440" role="img"
+                  aria-label="String diagram of the left-hand side"></svg>
+                <figcaption class="label">Left-hand side</figcaption>
+              </div>
+              <span class="equals" aria-hidden="true">=</span>
+              <div class="diagram">
+                <svg data-diagram="R" viewBox="0 0 200 440" role="img"
+                  aria-label="String diagram of the right-hand side"></svg>
+                <figcaption class="label">Right-hand side</figcaption>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <noscript>
+          <p class="noscript">This demonstration needs JavaScript. The
+            <a href="manual/Calculational-proofs/">manual</a> details the proof.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="row" id="tactics" aria-labelledby="tactics-h">
+      <p class="row-label">Tactics</p>
+      <div class="row-body">
+        <h2 id="tactics-h">Tactics</h2>
+        <table class="rules">
+          <thead>
+            <tr>
+              <th scope="col">Tactic</th>
+              <th scope="col">Effect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tactic"><code>kernel_disch</code></td>
+              <td>The default choice. Translates the goal, normalizes the tensor products, then applies
+                <code>monoidal</code> and <code>cat_disch</code>.</td>
+            </tr>
+            <tr>
+              <td class="tactic"><code>kernel_hom</code></td>
+              <td>Translates an equality of s-finite kernels into an equality in
+                <span class="lean">SFinKer</span>.</td>
+            </tr>
+            <tr>
+              <td class="tactic"><code>hom_kernel</code></td>
+              <td>Translates an equality in <span class="lean">SFinKer</span> back into an equality of
+                kernels.</td>
+            </tr>
+            <tr>
+              <td class="tactic"><code>kernel_monoidal</code><br><code>kernel_coherence</code><br><code>aesop_kernel</code></td>
+              <td>Apply <code>monoidal</code>, <code>coherence</code> or <code>aesop</code> to an equality of
+                kernels.</td>
+            </tr>
+            <tr>
+              <td class="tactic"><code>measure_kernel</code></td>
+              <td>Turns an equality of measures into an equality of kernels from
+                <span class="lean">Unit</span>.</td>
+            </tr>
+            <tr>
+              <td class="tactic"><code>#kernel_diagram</code></td>
+              <td>Draws the string diagrams of a kernel equality in the infoview.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="row" id="install" aria-labelledby="install-h">
+      <p class="row-label">Install</p>
+      <div class="row-body">
+        <h2 id="install-h">Get started</h2>
+        <p>Add the library to the <span class="lean">lakefile.toml</span> of your project.</p>
+<pre class="code block"><code>[[require]]
+name = "kernelhom"
+git = "https://github.com/gaetanserre/KernelHom.git"</code></pre>
+        <p>Then import it in your Lean files.</p>
+<pre class="code block"><code><span class="kw">import</span> KernelHom</code></pre>
+        <p class="hero-links label">
+          <a href="manual/">Read the manual</a>
+          <a href="docs/">API reference</a>
+          <a href="https://github.com/gaetanserre/KernelHom/issues" target="_blank" rel="noopener">Report an issue</a>
+        </p>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>© 2026 <a href="/">Gaëtan Serré</a> · <a
+          href="https://github.com/gaetanserre/KernelHom/blob/main/LICENSE" target="_blank"
+          rel="license noopener">Apache 2.0</a></span>
+      <span>Inria Centre at the University of Lille, Villeneuve-d’Ascq</span>
+    </footer>
+  </main>
+</body>
+
+</html>

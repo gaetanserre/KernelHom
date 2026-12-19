@@ -8,7 +8,7 @@ Lean 4 project focused on tactics that translate kernel equalities into categori
   <img src="diagram/diagram.svg" width="500">
 </p>
 
-For more information, see [the project homepage](https://gaetanserre.fr/KernelHom) and the [full documentation](https://gaetanserre.fr/KernelHom/docs).
+For more information, see [the project homepage](https://gaetanserre.fr/KernelHom/), the [manual](https://gaetanserre.fr/KernelHom/manual/) and the [API documentation](https://gaetanserre.fr/KernelHom/docs/).
 
 ## Why Kernel-Hom?
 
@@ -95,7 +95,7 @@ require kernelhom from git "https://github.com/gaetanserre/KernelHom"@"main"
 
 ## Examples
 
-See [Examples](https://gaetanserre.fr/KernelHom/Usage-and-examples/#Kernel-Hom___-Tactics-for-Categorical-Kernel-Reasoning--Usage-and-examples) for examples of how to use the tactics, and [Calculational proofs](https://gaetanserre.fr/KernelHom/Calculational-proofs/) for a proof by calculation of the reversibility of data augmentation algorithms.
+See [Examples](https://gaetanserre.fr/KernelHom/manual/Usage-and-examples/#Kernel-Hom___-Tactics-for-Categorical-Kernel-Reasoning--Usage-and-examples) for examples of how to use the tactics, and [Calculational proofs](https://gaetanserre.fr/KernelHom/manual/Calculational-proofs/) for a proof by calculation of the reversibility of data augmentation algorithms.
 
 ## Reference
 

@@ -1,0 +1,1135 @@
+/*
+ * Style of the home page of Kernel-Hom, after the one of https://gaetanserre.fr.
+ * The fonts are those of that site, served from the same domain.
+ */
+
+@font-face {
+  font-family: "Evasee";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/evasee-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Pretendard";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/pretendard-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Pretendard";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/pretendard-500-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Pretendard";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/pretendard-600-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/fira-code-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/fira-code-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "JuliaMono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/juliamono-400-latin.woff2") format("woff2");
+  unicode-range: U+2200, U+2203;
+}
+
+:root {
+  --paper: #f5f1e8;
+  --card: #fbf9f3;
+  --ink: #2b2d34;
+  --ink-2: #5f5a4c;
+  --rule: #e4dccb;
+  --accent: #2b2d34;
+  --link: #2b2d34;
+  --link-line: #c94300;
+
+  --num: #a63a00;
+  --formal: #5b5909;
+  --band: #c7b588;
+  --band-text: #6e5f36;
+
+  /* Colours of the kernels R and S of the demonstration. */
+  --r: #c94300;
+  --s: #5b5909;
+
+  --display: "Evasee", "Pretendard", serif;
+  --text: "Pretendard", sans-serif;
+  --mono: "Fira Code", "JuliaMono", monospace;
+  --head: 3.5rem;
+  --page: 70rem;
+  --label: 11rem;
+  --measure: 46rem;
+  --pad: clamp(1.1rem, 4vw, 2rem);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--head) + 1.5rem);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem / 1.65 var(--text);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+p + p {
+  margin-top: 0.85rem;
+}
+
+.row-body > p,
+.lede {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+}
+
+.row-body > p.hero-links {
+  text-align: left;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--link-line);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2.5px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+b,
+strong {
+  font-weight: 600;
+}
+
+code,
+.lean {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  letter-spacing: 0.02em;
+}
+
+.label,
+.row-label,
+.tag,
+.colophon,
+.rules th {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.lowercase {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Masthead */
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead-in {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: var(--page);
+  height: var(--head);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex: none;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand img {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.brand span {
+  font: 400 1.05rem/1.2 var(--display);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.masthead nav {
+  display: flex;
+  gap: 1.6rem;
+  height: 100%;
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.masthead nav::-webkit-scrollbar {
+  display: none;
+}
+
+.masthead nav a {
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-2);
+  font: 500 0.95rem/1 var(--text);
+  text-decoration: none;
+}
+
+.masthead nav a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* Page layout */
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--pad) 4rem;
+}
+
+/* The header is short, so that the demonstration is on screen from the start. The title is on the
+   left, and the description on the right. On narrow screens, the description goes below. */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding: 2rem 0 0;
+}
+
+.hero-text {
+  flex: 1 1 30rem;
+  max-width: 41rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.25rem);
+  line-height: 1;
+}
+
+.subtitle {
+  color: var(--ink-2);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.hero-links a {
+  color: var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, var(--measure));
+  gap: 0 3rem;
+  padding-top: 4.5rem;
+}
+
+.stage + .row {
+  padding-top: 5rem;
+}
+
+.row-label {
+  padding-top: 0.55rem;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+.row h2 {
+  margin-bottom: 1.25rem;
+  font-size: 2rem;
+}
+
+.lede {
+  color: var(--ink-2);
+  font-size: 1.125rem;
+}
+
+/* Code */
+
+pre.code {
+  margin: 0.85rem 0 0;
+  overflow-x: auto;
+  font: 400 0.82rem/1.7 var(--mono);
+  letter-spacing: 0.01em;
+  tab-size: 2;
+}
+
+pre.code code {
+  font-size: 1em;
+  letter-spacing: inherit;
+}
+
+pre.code.block {
+  margin: 0.85rem 0 1.25rem;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.kw {
+  color: var(--band-text);
+}
+
+.tac {
+  color: var(--num);
+}
+
+.cmt {
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+.t-r {
+  color: var(--r);
+}
+
+.t-s {
+  color: var(--s);
+}
+
+/* Table of tactics */
+
+.rules {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.rules th {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1.5px solid var(--ink);
+  color: var(--ink-2);
+  font-size: 0.72rem;
+  text-align: left;
+}
+
+.rules td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.rules td.tactic {
+  white-space: nowrap;
+}
+
+.rules td.tactic code {
+  color: var(--num);
+}
+
+/* Demonstration. It is wider than the text, up to 4rem on each side. */
+
+.stage {
+  --bleed: clamp(0px, (100vw - var(--page)) / 2 + var(--pad) - 1rem, 4rem);
+  margin: 1.75rem calc(-1 * var(--bleed)) 0;
+}
+
+.demo {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--formal);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 18px 40px -28px rgb(43 45 52 / 0.35);
+}
+
+/* The title and its reference share one line when they fit. */
+.demo-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 2rem;
+  padding: 0.95rem 1.75rem 0.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.demo-top .label {
+  color: var(--ink-2);
+}
+
+.demo-top .book {
+  text-transform: none;
+}
+
+.demo-top h2 {
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+}
+
+/* The panes are separated by the gaps of the grid, over the colour of the rules. */
+.demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "code diagram"
+    "explain diagram";
+  gap: 1px;
+  background: var(--rule);
+}
+
+.pane {
+  min-width: 0;
+  padding: 0.9rem 1.5rem 1.1rem;
+  background: var(--card);
+}
+
+.code-pane {
+  grid-area: code;
+  background: var(--paper);
+}
+
+.explain-pane {
+  grid-area: explain;
+  display: flex;
+  flex-direction: column;
+  container: explain / inline-size;
+}
+
+/* When the pane is narrow, the dots go on their own row, above the buttons. */
+@container explain (max-width: 32rem) {
+  .explain-pane .nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem 0.4rem;
+  }
+
+  .nav .dots {
+    flex-basis: 100%;
+    order: -1;
+  }
+}
+
+.diagram-pane {
+  grid-area: diagram;
+  display: flex;
+  flex-direction: column;
+}
+
+.pane-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+  color: var(--ink-2);
+}
+
+/* All the captions, and all the goals, share one cell, so that the panes keep their size. */
+.stack {
+  display: grid;
+}
+
+.stack > * {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.stack > .on {
+  visibility: visible;
+}
+
+.editor {
+  margin: 0 -1.5rem;
+  overflow-x: auto;
+  font: 400 0.78rem/1.5 var(--mono);
+  letter-spacing: 0.01em;
+}
+
+.editor .line {
+  display: block;
+  width: 100%;
+  min-width: max-content;
+  min-height: 1.5em;
+  padding: 0 1.5rem 0 calc(1.5rem - 3px);
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  white-space: pre;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.editor button.line {
+  cursor: pointer;
+}
+
+.editor button.line:hover {
+  background: color-mix(in srgb, var(--band) 16%, transparent);
+}
+
+.editor .line.current {
+  border-left-color: var(--link-line);
+  background: color-mix(in srgb, var(--band) 30%, transparent);
+}
+
+.editor .line.ahead {
+  opacity: 0.4;
+}
+
+/* The tokens of the tactic or of the lemma that is played. */
+.editor .tok {
+  border-radius: 3px;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.editor .tok.live {
+  background: color-mix(in srgb, var(--link-line) 20%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--link-line) 20%, transparent);
+}
+
+.captions h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.35rem;
+}
+
+.captions p {
+  font-size: 0.98rem;
+  line-height: 1.62;
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* Mathematical variables. The display font only has capitals. */
+.captions i {
+  font-family: "STIX Two Text", Cambria, Georgia, serif;
+  font-size: 1.06em;
+  font-style: italic;
+}
+
+.captions code {
+  font-size: 0.84em;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0.62rem 1.1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.92rem/1 var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.btn:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.btn.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn.primary:hover {
+  background: #15161a;
+}
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.btn:disabled:hover {
+  background: transparent;
+}
+
+.dots {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dots button {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dots button::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--rule);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.dots button.done::before {
+  background: var(--ink-2);
+}
+
+.dots button[aria-current="step"]::before {
+  background: var(--link-line);
+  transform: scale(1.35);
+}
+
+.dots button:hover::before {
+  transform: scale(1.35);
+}
+
+.hint {
+  color: var(--ink-2);
+}
+
+.replay {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.replay:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--link-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.replay[hidden] {
+  display: none;
+}
+
+.goals {
+  font: 400 0.8rem/1.6 var(--mono);
+  letter-spacing: 0.01em;
+}
+
+.goals .turnstile {
+  margin-right: 0.5em;
+  color: var(--num);
+}
+
+/* The successive goals of a step share one cell too. A new goal fades in over the old one. */
+.goals > * {
+  display: grid;
+}
+
+.goals > * > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+.goals > .on > .on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.goals .closed-goal {
+  color: var(--formal);
+}
+
+/* The tactic or the lemma that is played, with its statement. */
+.move {
+  display: grid;
+  margin-top: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  border-left: 3px solid var(--link-line);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--band) 16%, transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.move.on {
+  opacity: 1;
+}
+
+.move > * {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.move > .on {
+  visibility: visible;
+}
+
+.move-name {
+  display: block;
+  color: var(--num);
+  font: 600 0.8rem/1.5 var(--mono);
+}
+
+.move-eq {
+  display: block;
+  color: var(--ink-2);
+  font: 400 0.76rem/1.5 var(--mono);
+}
+
+.move-eq.prose {
+  font: 400 0.86rem/1.5 var(--text);
+}
+
+[data-ref] {
+  transition: background-color 0.15s;
+}
+
+.goals [data-ref] {
+  border-radius: 3px;
+  cursor: default;
+  white-space: nowrap;
+}
+
+.goals [data-ref].hl {
+  background: color-mix(in srgb, var(--band) 45%, transparent);
+}
+
+.diagrams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 29rem;
+  margin: auto;
+  padding-top: 1rem;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.diagram figcaption {
+  margin-top: 0.35rem;
+  color: var(--ink-2);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.equals {
+  position: relative;
+  color: var(--ink-2);
+  font: 400 1.6rem/1 var(--mono);
+  transition: color 0.3s;
+}
+
+.equals::after {
+  content: "✓";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 0.3rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.3s;
+}
+
+.diagrams.closed .equals {
+  color: var(--formal);
+}
+
+.diagrams.closed .equals::after {
+  opacity: 1;
+}
+
+.noscript {
+  padding: 1rem 1.75rem;
+}
+
+/* String diagrams */
+
+.dg-wire {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.dg-copy {
+  fill: var(--ink);
+}
+
+.dg-box rect,
+.dg-state rect {
+  fill: var(--card);
+  stroke-width: 1.7;
+  transition: fill 0.15s, stroke-width 0.15s;
+}
+
+.dg-box text,
+.dg-state text {
+  font: 400 14px var(--mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.dg-box.r rect {
+  stroke: var(--r);
+}
+
+.dg-box.r text {
+  fill: var(--r);
+}
+
+.dg-box.s rect {
+  stroke: var(--s);
+}
+
+.dg-box.s text {
+  fill: var(--s);
+}
+
+.dg-state rect {
+  fill: color-mix(in srgb, var(--band) 30%, var(--card));
+  stroke: var(--ink);
+}
+
+.dg-state text {
+  font-size: 15px;
+  fill: var(--ink);
+}
+
+.dg-box.hl rect,
+.dg-state.hl rect {
+  stroke-width: 2.8;
+}
+
+.dg-box.r.hl rect {
+  fill: color-mix(in srgb, var(--r) 14%, var(--card));
+}
+
+.dg-box.s.hl rect {
+  fill: color-mix(in srgb, var(--s) 14%, var(--card));
+}
+
+.dg-state.hl rect {
+  fill: color-mix(in srgb, var(--band) 55%, var(--card));
+}
+
+.dg-label,
+.dg-type,
+.dg-region-label {
+  font: 400 9px var(--mono);
+  fill: var(--ink-2);
+}
+
+.dg-type {
+  font-size: 11px;
+}
+
+.dg-type.mid {
+  text-anchor: middle;
+}
+
+.dg-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.6;
+  transition: fill 0.15s, stroke 0.15s;
+}
+
+.dg-hit.hl {
+  fill: color-mix(in srgb, var(--band) 30%, transparent);
+  stroke: var(--band);
+}
+
+.dg-region {
+  fill: color-mix(in srgb, var(--band) 13%, transparent);
+  stroke: var(--band);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+/* The labels of the frames are drawn over the wires, on a halo of the colour of the frame. */
+.dg-region-label {
+  fill: var(--band-text);
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--band) 13%, var(--card));
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.dg-copy.hl {
+  fill: var(--num);
+}
+
+/* Footer */
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.75rem;
+  margin-top: 4.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.colophon a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.colophon a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 1100px) {
+  .demo-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "code code"
+      "explain diagram";
+  }
+}
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-top: 3.5rem;
+  }
+
+  .row-label {
+    padding-top: 0;
+  }
+
+  .colophon {
+    margin-top: 3.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "code"
+      "diagram"
+      "explain";
+  }
+
+  .diagrams {
+    max-width: 24rem;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .masthead-in {
+    gap: 1rem;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .masthead nav {
+    gap: 1.1rem;
+  }
+
+  .hero {
+    padding: 1.5rem 0 0;
+  }
+
+  .stage {
+    margin-top: 1.5rem;
+  }
+
+  .demo-top,
+  .pane {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  /* The names of the lemmas do not break, which would stretch the spaces of a justified text. */
+  .captions p {
+    text-align: left;
+  }
+
+  .editor {
+    margin: 0 -1.1rem;
+    font-size: 0.72rem;
+  }
+
+  .editor .line {
+    padding: 0 1.1rem 0 calc(1.1rem - 3px);
+  }
+
+
+  .rules thead {
+    display: none;
+  }
+
+  .rules tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rules td {
+    border-bottom: 0;
+  }
+
+  .rules td.tactic {
+    padding-bottom: 0;
+  }
+}
+
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

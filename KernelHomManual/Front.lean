@@ -30,6 +30,8 @@ shortTitle := "Kernel Categorical Reasoning"
 
 *Overview*
 
+The [home page](../) of the project shows the tactics at work on an example, with the string diagrams of each step.
+
 *Kernel-Hom* is a Lean 4 library that provides tactics to simplify kernel equalities by leveraging categorical reasoning. It automatically translates s-finite kernel equalities into equalities in a monoidal category, where tactics like {name Monoidal.monoidal}`monoidal` or {name Coherence.coherence}`coherence` can be applied, and then translates the result back to a kernel equality if needed. The translation from kernels to categorical expressions gives access to the tools of category theory for kernels, which has three main benefits:
 - *Proving API lemmas easily.* Equalities of kernels built from compositions, parallel compositions, products, copies, discards and swaps are proved by a single call to {name kernelDisch}`kernel_disch`, without any knowledge of the lemmas about kernels (see the {ref "examples"}[examples]).
 - *Visualizing kernels.* The {name kernelDiagram}`kernel_diagram` command and the string diagram widget draw complex kernel expressions as string diagrams, which makes their structure easier to understand.
@@ -39,7 +41,7 @@ shortTitle := "Kernel Categorical Reasoning"
 
 *Documentation*
 
-The complete documentation for the library is available in the [API reference](docs/).
+The complete documentation for the library is available in the [API reference](../docs/).
 
 *Core of the project*
 
