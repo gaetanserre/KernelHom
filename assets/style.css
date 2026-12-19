@@ -1050,6 +1050,15 @@ pre.code.block {
   fill: var(--s);
 }
 
+.dg-box.k rect {
+  fill: color-mix(in srgb, var(--band) 30%, var(--card));
+  stroke: var(--ink);
+}
+
+.dg-box.k text {
+  fill: var(--ink);
+}
+
 .dg-state rect {
   fill: color-mix(in srgb, var(--band) 30%, var(--card));
   stroke: var(--ink);
@@ -1073,6 +1082,7 @@ pre.code.block {
   fill: color-mix(in srgb, var(--s) 14%, var(--card));
 }
 
+.dg-box.k.hl rect,
 .dg-state.hl rect {
   fill: color-mix(in srgb, var(--band) 55%, var(--card));
 }
