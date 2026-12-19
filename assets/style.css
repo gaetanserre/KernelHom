@@ -181,6 +181,18 @@ code,
   font-family: var(--mono);
   font-size: 0.88em;
   letter-spacing: 0.02em;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* Code in the text is highlighted. The name of a move, in the banner of the demonstration, is not. */
+:not(pre) > code:not(.move-name),
+.lean {
+  padding: 0.08em 0.32em;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--band) 30%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .label,
@@ -372,10 +384,10 @@ code,
 }
 
 .subtitle {
-  max-width: 38rem;
+  max-width: 30rem;
   margin-top: 1.5rem;
   color: var(--ink-2);
-  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
   line-height: 1.5;
 }
 
