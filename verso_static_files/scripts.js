@@ -1,13 +1,3 @@
-// Link to the home page of the project, above the links to the source code and to the issues. The
-// pages set their base to the root of the manual, which is a folder of the home page.
-window.addEventListener('DOMContentLoaded', function () {
-  const links = document.getElementById('meta-links');
-  if (!links) return;
-  const item = document.createElement('li');
-  item.innerHTML = '<a href="../">Home page</a>';
-  links.prepend(item);
-});
-
 window.addEventListener('load', function () {
   document.querySelectorAll('p').forEach(function (p) {
     if (p.querySelector('img')) {
